@@ -1,0 +1,581 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile and academic preferences isolated per Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "providerId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "university": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "major": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "classYear": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "currentTerm": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "streakDays": {
+          "type": "number"
+        },
+        "weeklyTargetHours": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "createdAt", "updatedAt"]
+    },
+    "SmartNote": {
+      "title": "SmartNote",
+      "description": "Student manual or PDF-synthesized lecture note stored under the user's private collection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "courseCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "courseName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tags": {
+          "type": "array"
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "readTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "keyPoints": {
+          "type": "array"
+        },
+        "definitions": {
+          "type": "array"
+        },
+        "examQuestions": {
+          "type": "array"
+        },
+        "fileStats": {
+          "type": "object"
+        },
+        "isPdfGenerated": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "courseCode", "courseName", "title", "date", "tags", "excerpt", "content", "readTime", "createdAt", "updatedAt"]
+    },
+    "UploadedPdf": {
+      "title": "UploadedPdf",
+      "description": "Metadata log for PDF lecture documents uploaded and processed for a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "pages": {
+          "type": "number"
+        },
+        "charCount": {
+          "type": "number"
+        },
+        "courseCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "noteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sourceModel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "filename", "sizeBytes", "courseCode", "noteId", "createdAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Saved or AI-generated academic quiz owned by a student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "courseName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Hard"],
+          "maxLength": 16
+        },
+        "estimatedMinutes": {
+          "type": "number"
+        },
+        "questions": {
+          "type": "array"
+        },
+        "customInstructions": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "courseCode", "title", "description", "difficulty", "estimatedMinutes", "questions", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed quiz result, answers, evaluation breakdown, and AI diagnostic analysis.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "quizTitle": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "courseCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Hard"],
+          "maxLength": 16
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "score": {
+          "type": "number"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "timeTakenSeconds": {
+          "type": "number"
+        },
+        "completedAt": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "answers": {
+          "type": "object"
+        },
+        "markedForReview": {
+          "type": "array"
+        },
+        "questions": {
+          "type": "array"
+        },
+        "evaluation": {
+          "type": "object"
+        },
+        "aiAnalysis": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "quizId", "quizTitle", "courseCode", "difficulty", "totalQuestions", "score", "accuracy", "timeTakenSeconds", "completedAt", "answers", "markedForReview", "questions", "evaluation", "createdAt", "updatedAt"]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Individual AI Tutor chat message persisted per student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["user", "tutor"],
+          "maxLength": 16
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40000
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "timestamp": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "sender", "text", "timestamp", "createdAt"]
+    },
+    "AcademicTask": {
+      "title": "AcademicTask",
+      "description": "Coursework task or assignment tracked by a student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "course": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "courseCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "maxLength": 16
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["assignment", "exam", "reading", "lab"],
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "title", "course", "courseCode", "dueDate", "priority", "completed", "category", "createdAt", "updatedAt"]
+    },
+    "ActivityItem": {
+      "title": "ActivityItem",
+      "description": "Recent student academic action feed item.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["quiz", "note", "task", "tutor"],
+          "maxLength": 16
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "courseCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "timestamp": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "score": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "type", "title", "description", "courseCode", "timestamp", "createdAt"]
+    },
+    "StudyProgress": {
+      "title": "StudyProgress",
+      "description": "Aggregated study streak, Pomodoro count, and quiz mastery summary.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pomodorosCompletedToday": {
+          "type": "number"
+        },
+        "totalFocusMinutes": {
+          "type": "number"
+        },
+        "streakDays": {
+          "type": "number"
+        },
+        "totalQuizzesTaken": {
+          "type": "number"
+        },
+        "averageQuizScore": {
+          "type": "number"
+        },
+        "weeklyHoursTarget": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "pomodorosCompletedToday", "totalFocusMinutes", "streakDays", "weeklyHoursTarget", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "User-defined academic subject or course stored under the user's private collection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "instructor": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "code", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated student profile and academic settings isolated to userId."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "User-defined academic subjects and course codes owned by the user."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/SmartNote" },
+      "description": "Private manual and PDF-generated lecture notes for the user."
+    },
+    "/users/{userId}/uploadedPdfs/{pdfId}": {
+      "schema": { "$ref": "#/entities/UploadedPdf" },
+      "description": "Metadata records for PDFs uploaded and synthesized by the user."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Custom and starter quizzes owned by the user."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Saved quiz attempts, scores, and Gemini AI diagnostic reports."
+    },
+    "/users/{userId}/tutorMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "Persisted AI Tutor chat conversation messages for the user."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AcademicTask" },
+      "description": "Student dashboard tasks and assignment deadlines."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityItem" },
+      "description": "Student recent academic activity feed."
+    },
+    "/users/{userId}/studyProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/StudyProgress" },
+      "description": "Student study progress metrics (e.g. summary document)."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Campus AI — Student OS",
+  "description": "Premium AI-powered academic companion and operating system for college students, featuring smart notes, AI tutoring, interactive quizzes, study planner, and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
